@@ -1,0 +1,17 @@
+#!name=Siri 大模型 · 小火箭完整版
+#!desc=需先有系统千问入口。打开 iOS 设置 → 千问 → 反馈与申诉，选择模型并保存。可对 Siri 说「问千问，小火箭自检」。
+#!author=baby (Yu9191) | Shadowrocket adaptation
+#!version=1.6.2-sr1
+#!raw-url=https://raw.githubusercontent.com/Akon5237/shadowrocket-adblock/main/siri-llm/SiriLLM.sgmodule
+#!homepage=https://github.com/githubdulong/Script/tree/0269e9de4ee4ccc120a6fe1585b68e760e9c0c45/BabyBackup/siri-llm
+# 同一时间只启用一个版本。先在当前配置开启 HTTPS 解密，使用本机生成的证书。
+# 模块不含密钥，不修改现有分流策略。四条规则自动加载同一份固定版本的脚本。
+
+[Script]
+SiriSR-request = type=http-request, pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$, script-path=https://raw.githubusercontent.com/Akon5237/shadowrocket-adblock/bf0a1500c649e07670ba7f9025884ea50f71b901/siri-llm/SiriLLM.js, requires-body=true, max-size=4194304, timeout=120, engine=webview, enable=true
+SiriSR-web = type=http-request, pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$, script-path=https://raw.githubusercontent.com/Akon5237/shadowrocket-adblock/bf0a1500c649e07670ba7f9025884ea50f71b901/siri-llm/SiriLLM.js, requires-body=true, max-size=262144, timeout=70, engine=webview, enable=true
+SiriSR-account = type=http-request, pattern=^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me(?:\?.*)?$, script-path=https://raw.githubusercontent.com/Akon5237/shadowrocket-adblock/bf0a1500c649e07670ba7f9025884ea50f71b901/siri-llm/SiriLLM.js, timeout=30, engine=webview, enable=true
+SiriSR-image = type=http-request, pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/Akon5237/shadowrocket-adblock/bf0a1500c649e07670ba7f9025884ea50f71b901/siri-llm/SiriLLM.js, binary-body-mode=true, timeout=30, engine=webview, enable=true
+
+[MITM]
+hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
